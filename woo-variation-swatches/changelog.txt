@@ -1,5 +1,13 @@
 *** Variation Swatches for WooCommerce ***
 
+14-12-2026 - version 2.7.0
+
+* Fixed: Variation AJAX endpoint now returns data only for published, visible, non-password-protected products.
+* Fixed: Activation redirect no longer fires during AJAX, WP-CLI, network admin, bulk activation, or for users without manage_options.
+* Fixed: Activation redirect uses wp_safe_redirect().
+* Tweak: Added return type declarations to backend, term meta and core class methods.
+* Tweak: Coding standards cleanup in settings, backend and product page classes.
+
 28-10-2026 - version 2.6.2
 
 * Fixed: Swatch dropdown `id`, `name` and "Choose an option" text now fall back to defaults when an empty value is passed, not only when it is missing.

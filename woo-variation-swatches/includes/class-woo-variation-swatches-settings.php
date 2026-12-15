@@ -1,6 +1,6 @@
 <?php
 
-	defined( 'ABSPATH' ) || exit;
+defined( 'ABSPATH' ) || exit;
 
 if ( ! class_exists( 'Woo_Variation_Swatches_Settings' ) ) :
 
@@ -245,7 +245,7 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Settings' ) ) :
 
 		protected function notices() {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			if ( $this->is_current_tab() && isset( $_GET[ 'message' ] ) && 'reset' === $_GET[ 'message' ] ) {
+			if ( $this->is_current_tab() && isset( $_GET['message'] ) && 'reset' === $_GET['message'] ) {
 				GetWooPlugins_Admin_Settings::add_message( esc_html__( 'Swatches Settings Reset.', 'woo-variation-swatches' ) );
 			}
 		}
@@ -269,8 +269,8 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Settings' ) ) :
 			return apply_filters( 'woo_variation_swatches_get_all_image_sizes', array_reduce( array_keys( $image_subsizes ), function ( $carry, $item ) use ( $image_subsizes ) {
 
 				$title  = ucwords( str_ireplace( array( '-', '_' ), ' ', $item ) );
-				$width  = $image_subsizes[ $item ][ 'width' ];
-				$height = $image_subsizes[ $item ][ 'height' ];
+				$width  = $image_subsizes[ $item ]['width'];
+				$height = $image_subsizes[ $item ]['height'];
 
 				$carry[ $item ] = sprintf( '%s (%d &times; %d)', $title, $width, $height );
 
@@ -287,7 +287,7 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Settings' ) ) :
 				'hide_empty' => true,
 			);
 
-			$categories = get_terms(  $args );
+			$categories = get_terms( $args );
 
 			$ids = wp_list_pluck( $categories, 'name', 'term_id' );
 
@@ -300,23 +300,23 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Settings' ) ) :
 
 		protected function get_own_sections() {
 			$sections = array(
-				''         => esc_html__( 'General', 'woo-variation-swatches' ),
-				'advanced' => esc_html__( 'Advanced', 'woo-variation-swatches' ),
-				'style'    => esc_html__( 'Styling', 'woo-variation-swatches' ),
-				'color_api'      => esc_html__( 'Color API', 'woo-variation-swatches' ),
-				'single'   => esc_html__( 'Product Page', 'woo-variation-swatches' ),
-				'archive'  => esc_html__( 'Archive / Shop', 'woo-variation-swatches' ),
-				'special'  => esc_html__( 'Special Attributes', 'woo-variation-swatches' ),
-				'group'    => esc_html__( 'Group', 'woo-variation-swatches' ),
-				'license'  => array(
+				''            => esc_html__( 'General', 'woo-variation-swatches' ),
+				'advanced'    => esc_html__( 'Advanced', 'woo-variation-swatches' ),
+				'style'       => esc_html__( 'Styling', 'woo-variation-swatches' ),
+				'color_api'   => esc_html__( 'Color API', 'woo-variation-swatches' ),
+				'single'      => esc_html__( 'Product Page', 'woo-variation-swatches' ),
+				'archive'     => esc_html__( 'Archive / Shop', 'woo-variation-swatches' ),
+				'special'     => esc_html__( 'Special Attributes', 'woo-variation-swatches' ),
+				'group'       => esc_html__( 'Group', 'woo-variation-swatches' ),
+				'license'     => array(
 					'name' => esc_html__( 'License', 'woo-variation-swatches' ),
 					'url'  => false
 				),
-				'tutorial' => esc_html__( 'Tutorial', 'woo-variation-swatches' ),
+				'tutorial'    => esc_html__( 'Tutorial', 'woo-variation-swatches' ),
 			);
 
 			if ( current_user_can( 'install_plugins' ) ) {
-				$sections[ 'plugins' ] = array(
+				$sections['plugins'] = array(
 					'name' => $this->plugins_tab( esc_html__( 'Useful Free Plugins', 'woo-variation-swatches' ) ),
 					'url'  => self_admin_url( 'plugin-install.php?s=getwooplugins&tab=search&type=author' ),
 				);
@@ -398,16 +398,16 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Settings' ) ) :
 		protected function get_settings_for_advanced_section() {
 
 
-			$media_settings_link   = sprintf( '<a target="_blank" href="%s">%s</a>', esc_url( admin_url( 'options-media.php' ) ), esc_html__('Media Settings', 'woo-variation-swatches') );
-			$regenerate_thumbnails = sprintf( '<strong>%s</strong>', esc_html__('Regenerate Thumbnails', 'woo-variation-swatches'));
+			$media_settings_link   = sprintf( '<a target="_blank" href="%s">%s</a>', esc_url( admin_url( 'options-media.php' ) ), esc_html__( 'Media Settings', 'woo-variation-swatches' ) );
+			$regenerate_thumbnails = sprintf( '<strong>%s</strong>', esc_html__( 'Regenerate Thumbnails', 'woo-variation-swatches' ) );
 
 			/* translators: %s: filter name */
-			$filter_applied_msg = sprintf(esc_html__('Attribute image size can be changed by %s filter hook. So this option will not apply any effect.', 'woo-variation-swatches'), '<code>woo_variation_swatches_global_product_attribute_image_size</code>');
+			$filter_applied_msg = sprintf( esc_html__( 'Attribute image size can be changed by %s filter hook. So this option will not apply any effect.', 'woo-variation-swatches' ), '<code>woo_variation_swatches_global_product_attribute_image_size</code>' );
 			/* translators: %1$s = Media Settings Link, %2$s = Regenerate Thumbnails Plugin name */
-			$filter_not_applied_msg = sprintf(esc_html__('Choose attribute image size. %1$s or use %2$s plugin.', 'woo-variation-swatches'), $media_settings_link, $regenerate_thumbnails);
+			$filter_not_applied_msg = sprintf( esc_html__( 'Choose attribute image size. %1$s or use %2$s plugin.', 'woo-variation-swatches' ), $media_settings_link, $regenerate_thumbnails );
 
-			$attribute_image_size_desc =  has_filter( 'woo_variation_swatches_global_product_attribute_image_size' )
-				?  sprintf('<span style="color: red">%s</span>', $filter_applied_msg)
+			$attribute_image_size_desc = has_filter( 'woo_variation_swatches_global_product_attribute_image_size' )
+				? sprintf( '<span style="color: red">%s</span>', $filter_applied_msg )
 				: $filter_not_applied_msg;
 
 			$settings = array(
@@ -600,11 +600,11 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Settings' ) ) :
 				),
 
 				array(
-					'id'      => 'enable_color_api',
-					'type'    => 'checkbox',
-					'title'   => esc_html__( 'Enable Color API', 'woo-variation-swatches' ),
-					'desc'    => esc_html__( 'Suggest hex values as you type a color name. Collection have 45000+ colors.', 'woo-variation-swatches' ),
-					'default' => 'no',
+					'id'           => 'enable_color_api',
+					'type'         => 'checkbox',
+					'title'        => esc_html__( 'Enable Color API', 'woo-variation-swatches' ),
+					'desc'         => esc_html__( 'Suggest hex values as you type a color name. Collection have 45000+ colors.', 'woo-variation-swatches' ),
+					'default'      => 'no',
 					'help_preview' => true,
 				),
 
@@ -645,11 +645,11 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Settings' ) ) :
 					'default'  => ':',
 					'css'      => 'width: 30px;',
 					'require'  => $this->normalize_required_attribute( array(
-																		   'show_variation_label' => array(
-																			   'type'  => '==',
-																			   'value' => '1'
-																		   )
-																	   ) ),
+						'show_variation_label' => array(
+							'type'  => '==',
+							'value' => '1'
+						)
+					) ),
 					// 'is_new'   => true,
 				),
 
@@ -705,10 +705,10 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Settings' ) ) :
 		protected function get_settings_for_archive_section() {
 
 
-			$note        = sprintf('<span style="color: red">%s</span>', esc_html__( 'Note:', 'woo-variation-swatches' ) );
-			$ticket_link = sprintf( '<a target="_blank" href="%s">%s</a>', 'https://getwooplugins.com/tickets/', esc_html__('please open a ticket', 'woo-variation-swatches' ) );
+			$note        = sprintf( '<span style="color: red">%s</span>', esc_html__( 'Note:', 'woo-variation-swatches' ) );
+			$ticket_link = sprintf( '<a target="_blank" href="%s">%s</a>', 'https://getwooplugins.com/tickets/', esc_html__( 'please open a ticket', 'woo-variation-swatches' ) );
 			/* translators: %1$s = Note markup, %2$s = Open ticket link. */
-			$archive_swatches_position_desc = sprintf(esc_html__('Show archive swatches position. %1$s Some theme remove default woocommerce hooks that why it\'s may not work as expected. For theme compatibility %2$s.', 'woo-variation-swatches' ), $note, $ticket_link );
+			$archive_swatches_position_desc = sprintf( esc_html__( 'Show archive swatches position. %1$s Some theme remove default woocommerce hooks that why it\'s may not work as expected. For theme compatibility %2$s.', 'woo-variation-swatches' ), $note, $ticket_link );
 
 			$settings = array(
 
@@ -904,4 +904,4 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Settings' ) ) :
 		}
 
 	}
-	endif;
+endif;

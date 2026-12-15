@@ -3,10 +3,10 @@ Contributors: EmranAhmed, getwooplugins, storepress
 Tags: variation swatches, woocommerce variation swatches, woocommerce attributes swatches, variation swatches for woocommerce, woocommerce color image button swatches
 Requires PHP: 7.4
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 WC requires at least: 8.0
-WC tested up to: 11.2
-Stable tag: 2.6.2
+WC tested up to: 11.3
+Stable tag: 2.7.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -207,7 +207,7 @@ This matters most for products with large variation counts, since WooCommerce it
 
 https://www.youtube.com/watch?v=bPJmF1jmAnI
 
- **Premium Features** 
+**Premium Features** 
 
 * Radio button swatches
 * Product-level (custom) attribute swatches
@@ -349,10 +349,18 @@ Yes. Premium adds radio button swatches, product-level (custom) attribute suppor
 
 == Changelog ==
 
+= 2.7.0 - 14-12-2026 =
+
+* Fixed: Variation AJAX endpoint now returns data only for published, visible, non-password-protected products.
+* Fixed: Activation redirect no longer fires during AJAX, WP-CLI, network admin, bulk activation, or for users without manage_options.
+* Fixed: Activation redirect uses wp_safe_redirect().
+* Tweak: Added return type declarations to backend, term meta and core class methods.
+* Tweak: Coding standards cleanup in settings, backend and product page classes.
+
 = 2.6.2 - 28-10-2026 =
 
 * Fixed: Swatch dropdown `id`, `name` and "Choose an option" text now fall back to defaults when an empty value is passed, not only when it is missing.
-* Fixed: Fixed: The `aria-label` attribute is only added when its value is a string, so a non-string value no longer produces a broken attribute.
+* Fixed: The `aria-label` attribute is only added when its value is a string, so a non-string value no longer produces a broken attribute.
 
 = 2.6.1 - 27-10-2026 =
 * Fixed: Empty Variation Product Issue fixed.

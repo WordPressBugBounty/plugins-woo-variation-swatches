@@ -4,12 +4,12 @@
 	 * Plugin URI: https://wordpress.org/plugins/woo-variation-swatches/
 	 * Description: Beautiful colors, images and buttons variation swatches for woocommerce product attributes. Requires WooCommerce 8.0+
 	 * Author: Emran Ahmed
-	 * Version: 2.6.2
+	 * Version: 2.7.0
 	 * Requires PHP: 7.4
 	 * Requires at least: 6.8
-	 * Tested up to: 7.1
+	 * Tested up to: 7.2
 	 * WC requires at least: 8.0
-	 * WC tested up to: 11.2
+	 * WC tested up to: 11.3
 	 * Text Domain: woo-variation-swatches
 	 * Domain Path: /languages
 	 * Author URI: https://getwooplugins.com/
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'WOO_VARIATION_SWATCHES_PLUGIN_VERSION' ) ) {
-	define( 'WOO_VARIATION_SWATCHES_PLUGIN_VERSION', '2.6.1' );
+	define( 'WOO_VARIATION_SWATCHES_PLUGIN_VERSION', '2.7.0' );
 }
 
 if ( ! defined( 'WOO_VARIATION_SWATCHES_MINIMUM_COMPATIBLE_PRO_PLUGIN_VERSION' ) ) {

@@ -204,17 +204,13 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Product_Page' ) ) {
 
 			$product = wc_get_product( $product_id );
 
-			if ( ! $product ) {
+			// Verify the product available and visible and its status is exactly 'publish' and non password protected.
+			if ( ! $product || 'publish' !== $product->get_status() || post_password_required( $product->get_id() ) || ! $product->is_visible() ) {
 				wp_die();
 			}
 
-			// Verify the product exists and its status is exactly 'publish'
-			if ( 'publish' === $product->get_status() ) {
-				$available_variations = $product->get_available_variations();
-				wp_send_json( $available_variations );
-			} else {
-				wp_die();
-			}
+			$available_variations = $product->get_available_variations();
+			wp_send_json( $available_variations );
 		}
 
 		public function enqueue_scripts() {
@@ -300,7 +296,7 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Product_Page' ) ) {
 			$tick_color  = sanitize_hex_color( woo_variation_swatches()->get_option( 'tick_color', '#ffffff' ) );
 			$cross_color = sanitize_hex_color( woo_variation_swatches()->get_option( 'cross_color', '#ff0000' ) );
 
-			$style  = '';
+			$style = '';
 			$style .= sprintf( "\n--wvs-tick:%s;\n", $this->inline_svg( sprintf( '<svg filter="drop-shadow(0px 0px 2px rgb(0 0 0 / .8))" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 30 30"><path fill="none" stroke="%s" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M4 16L11 23 27 7"/></svg>', $tick_color ) ) );
 			$style .= sprintf( "\n--wvs-cross:%s;\n", $this->inline_svg( sprintf( '<svg filter="drop-shadow(0px 0px 5px rgb(255 255 255 / .6))" xmlns="http://www.w3.org/2000/svg" width="72px" height="72px" viewBox="0 0 24 24"><path fill="none" stroke="%s" stroke-linecap="round" stroke-width="0.6" d="M5 5L19 19M19 5L5 19"/></svg>', $cross_color ) ) );
 
@@ -941,12 +937,12 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Product_Page' ) ) {
 
 			if ( 'select' !== $attribute_type ) {
 				$select_inline_style = 'style="display:none" ';
-				$class              .= ' woo-variation-raw-select';
+				$class               .= ' woo-variation-raw-select';
 			}
 
 			$aria_label_attribute = is_string( $args['aria-label'] ) ? ' aria-label="' . esc_attr( $args['aria-label'] ) . '"' : '';
 
-			$html  = '<select ' . $select_inline_style . $aria_label_attribute . ' id="' . esc_attr( $id ) . '" class="' . esc_attr( $class ) . '" name="' . esc_attr( $name ) . '" data-attribute_name="' . esc_attr( wc_variation_attribute_name( $attribute ) ) . '" data-show_option_none="' . ( $show_option_none ? 'yes' : 'no' ) . '">';
+			$html = '<select ' . $select_inline_style . $aria_label_attribute . ' id="' . esc_attr( $id ) . '" class="' . esc_attr( $class ) . '" name="' . esc_attr( $name ) . '" data-attribute_name="' . esc_attr( wc_variation_attribute_name( $attribute ) ) . '" data-show_option_none="' . ( $show_option_none ? 'yes' : 'no' ) . '">';
 			$html .= '<option value="">' . esc_html( $show_option_none_text ) . '</option>';
 
 			if ( ! empty( $options ) ) {

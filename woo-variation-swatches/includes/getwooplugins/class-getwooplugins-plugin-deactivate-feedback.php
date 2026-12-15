@@ -158,9 +158,8 @@ if ( ! class_exists( 'GetWooPlugins_Plugin_Deactivate_Feedback', false ) ) :
 				$logger->info( sprintf( 'Deactivate log: %s', print_r( $request_body, true ) ), $context );
 			}
 
-			$response = wp_remote_post( esc_url_raw( $api_url ), array(
-				'sslverify' => false,
-				'timeout'   => 30,
+			$response = wp_safe_remote_post( esc_url_raw( $api_url ), array(
+				'blocking' => false,
 				'body'      => $request_body
 			) );
 

@@ -68,7 +68,7 @@ if ( ! class_exists( 'Woo_Variation_Swatches' ) ) {
 			$this->get_attribute_fields();
 		}
 
-		public function get_attribute_fields() {
+		public function get_attribute_fields(): Woo_Variation_Swatches_Attribute_Fields {
 			return Woo_Variation_Swatches_Attribute_Fields::instance();
 		}
 

@@ -57,7 +57,7 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Term_Meta' ) ) :
 			}
 		}
 
-		public function group_name( $attribute_type, $term_id ) {
+		public function group_name( $attribute_type, $term_id ): string {
 			if ( ! woo_variation_swatches()->is_pro() ) {
 				return '';
 			}
@@ -270,10 +270,8 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Term_Meta' ) ) :
 									$post_value = wp_kses_post( $post_value );
 									break;
 								case 'select':
-								case 'select2':
-									$post_value = sanitize_key( $post_value );
-									break;
 								case 'checkbox':
+								case 'select2':
 									$post_value = sanitize_key( $post_value );
 									break;
 								default:
@@ -309,7 +307,7 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Term_Meta' ) ) :
 			}
 		}
 
-		public function allowed_tags() {
+		public function allowed_tags(): array {
 
 			 $allowed_tags = array_fill_keys( array( 'select', 'option' ), array() );
 
@@ -515,7 +513,7 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Term_Meta' ) ) :
 			return $image;
 		}
 
-		public function placeholder_img_src() {
+		public function placeholder_img_src(): string {
 			return woo_variation_swatches()->images_url( '/placeholder.png' );
 		}
 

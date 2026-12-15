@@ -5,9 +5,9 @@ defined( 'ABSPATH' ) || exit;
 if ( ! class_exists( 'Woo_Variation_Swatches_Backend' ) ) {
 	class Woo_Variation_Swatches_Backend {
 
-		public string $type_color_key           = 'product_attribute_color';
-		public string $type_image_key           = 'product_attribute_image';
-		public string $type_dual_color_key      = 'is_dual_color';
+		public string $type_color_key = 'product_attribute_color';
+		public string $type_image_key = 'product_attribute_image';
+		public string $type_dual_color_key = 'is_dual_color';
 		public string $type_secondary_color_key = 'secondary_color';
 
 		protected $admin_menu;
@@ -59,16 +59,43 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Backend' ) ) {
 			add_action( 'admin_init', array( $this, 'activate_redirect' ) );
 
 
-			add_filter( 'woocommerce_json_search_found_product_attribute_terms', array( $this, 'add_visual_data_to_attribute_terms' ), 10, 2 );
+			add_filter( 'woocommerce_json_search_found_product_attribute_terms', array(
+				$this,
+				'add_visual_data_to_attribute_terms'
+			), 10, 2 );
 		}
 
 		public function activate_redirect() {
-			if ( wc_string_to_bool( get_option( 'woo_variation_swatches_do_activate_redirect', 'no' ) ) && ! woo_variation_swatches()->is_pro() ) {
-				delete_option( 'woo_variation_swatches_do_activate_redirect' );
 
-				wp_redirect( $this->get_admin_menu()->get_settings_link( 'woo_variation_swatches', 'tutorial' ) );
-				exit;
+			if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) ) {
+				return;
 			}
+
+			if ( ( defined( 'WP_CLI' ) && WP_CLI ) || is_network_admin() ) {
+				return;
+			}
+
+			$is_disable_redirect = wc_string_to_bool( get_option( 'woo_variation_swatches_do_activate_redirect', 'no' ) );
+
+			if ( ! $is_disable_redirect ) {
+				return;
+			}
+
+			delete_option( 'woo_variation_swatches_do_activate_redirect' );
+
+			// Activated together with other plugins: clear the flag, but don't hijack the bulk action.
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only check, WP core sets this param.
+			if ( isset( $_GET['activate-multi'] ) ) {
+				return;
+			}
+
+			if ( woo_variation_swatches()->is_pro() ) {
+				return;
+			}
+
+			wp_safe_redirect( $this->get_admin_menu()->get_settings_link( 'woo_variation_swatches',
+				'tutorial' ) );
+			exit;
 		}
 
 		protected function init() {
@@ -80,13 +107,11 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Backend' ) ) {
 			$this->color_api();
 		}
 
-		// Start
-
-		public function color_api() {
+		public function color_api(): Woo_Variation_Swatches_Color_API {
 			return Woo_Variation_Swatches_Color_API::instance();
 		}
 
-		public function wc_api_response() {
+		public function wc_api_response(): Woo_Variation_Swatches_WC_API_Response {
 			return Woo_Variation_Swatches_WC_API_Response::instance();
 		}
 
@@ -94,15 +119,15 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Backend' ) ) {
 			return Woo_Variation_Swatches_Product_Edit_Panel::instance();
 		}
 
-		public function get_admin_menu() {
+		public function get_admin_menu(): GetWooPlugins_Admin_Menus {
 			return GetWooPlugins_Admin_Menus::instance();
 		}
 
-		public function get_deactivate_feedback() {
+		public function get_deactivate_feedback(): Woo_Variation_Swatches_Deactivate_Feedback {
 			return Woo_Variation_Swatches_Deactivate_Feedback::instance();
 		}
 
-		public function get_export_import() {
+		public function get_export_import(): Woo_Variation_Swatches_Export_Import {
 			return Woo_Variation_Swatches_Export_Import::instance();
 		}
 
@@ -120,7 +145,7 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Backend' ) ) {
 			return array_merge( $links, $row_meta );
 		}
 
-		public function plugin_action_links( $links ) {
+		public function plugin_action_links( $links ): array {
 			$action_links = array(
 				'settings' => '<a href="' . esc_url( $this->get_admin_menu()->get_settings_link( 'woo_variation_swatches' ) ) . '" aria-label="' . esc_attr__( 'View Swatches settings', 'woo-variation-swatches' ) . '">' . esc_html__( 'Settings', 'woo-variation-swatches' ) . '</a>',
 			);
@@ -228,7 +253,7 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Backend' ) ) {
 							 * Filter the selected attribute term name.
 							 *
 							 * @param string $name Name of selected term.
-							 * @param array  $term The selected term object.
+							 * @param array $term The selected term object.
 							 *
 							 * @since 3.4.0
 							 */
@@ -237,10 +262,13 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Backend' ) ) {
 					}
 					?>
 				</select>
-				<button class="button plus select_all_attributes"><?php esc_html_e( 'Select all', 'woo-variation-swatches' ); ?></button>
-				<button class="button minus select_no_attributes"><?php esc_html_e( 'Select none', 'woo-variation-swatches' ); ?></button>
+				<button
+					class="button plus select_all_attributes"><?php esc_html_e( 'Select all', 'woo-variation-swatches' ); ?></button>
+				<button
+					class="button minus select_no_attributes"><?php esc_html_e( 'Select none', 'woo-variation-swatches' ); ?></button>
 				<?php // @TODO: Create Dialog for Color, Image on Create value button click. ?>
-				<button class="button fr plus add_new_attribute"><?php esc_html_e( 'Create value', 'woo-variation-swatches' ); ?></button>
+				<button
+					class="button fr plus add_new_attribute"><?php esc_html_e( 'Create value', 'woo-variation-swatches' ); ?></button>
 
 				<?php
 			}
@@ -337,7 +365,7 @@ if ( ! class_exists( 'Woo_Variation_Swatches_Backend' ) ) {
 			return $attribute_types;
 		}
 
-		public function filtered_attribute_types() {
+		public function filtered_attribute_types(): array {
 			$attribute_types = $this->attribute_types();
 			unset( $attribute_types['select'], $attribute_types['radio'] );
 
